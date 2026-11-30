@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Toy 宣传片 · 通用分镜模板</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg,#F4E7F1)}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text,#3A1B33);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+
+  #bg{position:absolute;inset:0;background:linear-gradient(168deg,var(--bg,#F4E7F1) 0%,var(--bg2,#EFDCEB) 100%)}
+  .glow{position:absolute;border-radius:50%;filter:blur(150px);pointer-events:none;opacity:.55}
+  #g1{width:1000px;height:1000px;left:-320px;top:-360px;background:var(--line,#A62E6B)}
+  #g2{width:940px;height:940px;right:-340px;top:100px;background:var(--line,#A62E6B);opacity:.32}
+  #vig{position:absolute;inset:0;background:radial-gradient(120% 92% at 50% 46%,transparent 56%,rgba(60,20,50,.14) 100%)}
+
+  .scene{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+
+  /* 左文右机 */
+  .split{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 72px 0 118px}
+  .copy{max-width:980px}
+  .kicker{font-size:21px;letter-spacing:.4em;color:var(--line,#A62E6B);text-transform:uppercase;margin-bottom:18px;opacity:.9}
+  h1{font-size:132px;line-height:1.05;font-weight:800;letter-spacing:.05em}
+  h2{font-size:76px;line-height:1.15;font-weight:800;letter-spacing:.02em}
+  h2 em{font-style:normal;color:var(--line,#A62E6B)}
+  .desc{font-size:29px;line-height:1.72;color:var(--muted,#6C4C63);margin-top:22px}
+  .desc b{color:var(--line,#A62E6B)}
+  .tags{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+  .tag{font-size:20px;padding:9px 19px;border-radius:999px;border:1px solid var(--line,#A62E6B);color:var(--line,#A62E6B);background:rgba(255,255,255,.62);opacity:.85}
+
+  /* 手机 */
+  .phone{width:416px;height:900px;border-radius:44px;background:#fff;position:relative;flex:none;
+         border:8px solid #fff;box-shadow:0 40px 96px rgba(40,20,40,.3),0 8px 22px rgba(40,20,40,.16)}
+  .phone__inner{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:#fff}
+  .phone img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;will-change:transform}
+  .cap{position:absolute;left:0;right:0;top:-34px;text-align:center;font-size:17px;letter-spacing:.16em;color:var(--muted,#6C4C63);opacity:.8}
+
+  /* 全屏铺满 */
+  .bleed{position:absolute;inset:0}
+  .bleed img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .bleed__scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,14,28,.95) 0%,rgba(32,14,28,.88) 32%,rgba(32,14,28,.45) 62%,rgba(32,14,28,0) 90%)}
+  .bleed__copy{position:absolute;left:104px;top:50%;transform:translateY(-50%);max-width:780px;color:#fff}
+  .bleed__copy .kicker{color:rgba(255,255,255,.75)}
+  .bleed__copy h2{color:#fff}
+  .bleed__copy h2 em{color:var(--line,#F6B6D4);filter:brightness(1.35)}
+  .bleed__copy .desc{color:rgba(255,255,255,.9)}
+  .bleed__copy .desc b{color:#fff}
+
+  /* 收尾 */
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .endline{font-size:30px;letter-spacing:.32em;color:var(--line,#A62E6B);margin-bottom:20px}
+  .endbtn{margin-top:42px;display:inline-block;padding:20px 56px;border-radius:999px;font-size:32px;font-weight:700;color:#fff;
+          background:linear-gradient(135deg,var(--btnA,#C9407F),var(--btnB,#A62E6B));box-shadow:0 18px 46px rgba(0,0,0,.22)}
+  .note{position:absolute;left:0;right:0;bottom:118px;text-align:center;font-size:28px;color:var(--muted,#6C4C63)}
+
+  #sub{position:absolute;left:0;right:0;bottom:46px;text-align:center;pointer-events:none;z-index:9}
+  #subt{display:inline-block;max-width:1520px;font-size:28px;letter-spacing:.03em;color:var(--text,#3A1B33);
+        background:rgba(255,255,255,.8);padding:11px 28px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+  #brand{position:absolute;left:60px;top:46px;font-size:18px;letter-spacing:.3em;color:var(--line,#A62E6B);opacity:.55;z-index:8}
+  #bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--line,#A62E6B);opacity:.5;z-index:9}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div class="glow" id="g1"></div><div class="glow" id="g2"></div>
+  <div id="vig"></div>
+  <div id="brand"></div>
+  <div id="scenes"></div>
+  <div id="sub"><span id="subt"></span></div>
+  <div id="bar"></div>
+</div>
+
+<script>
+(function () {
+  var CFG = null;
+  var state = { metas: [], total: 0 };
+  var subEl, barEl;
+
+  function ease(p) { return p < 0.5 ? 2*p*p : -1 + (4-2*p)*p; }
+  function clamp(v,a,b) { return v<a?a:(v>b?b:v); }
+  function esc(s) { return String(s==null?'':s); }
+
+  function sceneHTML(s) {
+    if (s.type === 'bleed') {
+      return '<div class="bleed">' +
+        '<img src="' + esc(s.shot) + '" alt="">' +
+        '<div class="bleed__scrim"></div>' +
+        '<div class="bleed__copy">' +
+          (s.kicker ? '<div class="kicker" data-a="up" data-d="60">' + esc(s.kicker) + '</div>' : '') +
+          (s.h2 ? '<h2 data-a="up" data-d="200">' + s.h2 + '</h2>' : '') +
+          (s.desc ? '<div class="desc" data-a="up" data-d="480">' + s.desc + '</div>' : '') +
+        '</div></div>';
+    }
+    if (s.type === 'cta') {
+      return '<div class="center">' +
+        (s.line ? '<div class="endline" data-a="up" data-d="140">' + esc(s.line) + '</div>' : '') +
+        '<h1 style="font-size:146px" data-a="scale" data-d="420">' + esc(s.h1) + '</h1>' +
+        (s.btn ? '<div class="endbtn" data-a="up" data-d="900">' + esc(s.btn) + '</div>' : '') +
+        '</div>' +
+        (s.note ? '<div class="note" data-a="up" data-d="1300">' + esc(s.note) + '</div>' : '');
+    }
+    if (s.type === 'outro') {
+      return '<div class="center">' +
+        (s.kicker ? '<div class="endline" data-a="up" data-d="80">' + esc(s.kicker) + '</div>' : '') +
+        '<h1 style="font-size:112px" data-a="scale" data-d="280">' + esc(s.h1) + '</h1>' +
+        '</div>' +
+        (s.note ? '<div class="note" data-a="up" data-d="600">' + esc(s.note) + '</div>' : '');
+    }
+    // title / split / howto 都是左文右机
+    var tags = (s.tags || []).map(function (t, i) {
+      return '<span class="tag" data-a="up" data-d="' + (1000 + i*150) + '">' + esc(t) + '</span>';
+    }).join('');
+    var phone = s.shot
+      ? '<div class="phone" data-a="slideR" data-d="300"><span class="phone__inner"><img src="' + esc(s.shot) + '" alt=""></span>' +
+        (s.cap ? '<span class="cap">' + esc(s.cap) + '</span>' : '') + '</div>'
+      : '';
+    var head = s.type === 'title'
+      ? '<h1 data-a="up" data-d="260">' + esc(s.h1 || '') + '</h1>'
+      : '<h2 data-a="up" data-d="260">' + (s.h2 || '') + '</h2>';
+    return '<div class="split"><div class="copy">' +
+        (s.kicker ? '<div class="kicker" data-a="up" data-d="100">' + esc(s.kicker) + '</div>' : '') +
+        head +
+        (s.desc ? '<div class="desc" data-a="up" data-d="580">' + s.desc + '</div>' : '') +
+        (tags ? '<div class="tags">' + tags + '</div>' : '') +
+      '</div>' + phone + '</div>';
+  }
+
+  function build(cfg) {
+    CFG = cfg;
+    var root = document.documentElement.style;
+    var th = cfg.theme || {};
+    ['bg','bg2','line','text','muted','btnA','btnB'].forEach(function (k) {
+      if (th[k]) root.setProperty('--' + k, th[k]);
+    });
+    document.getElementById('brand').textContent = cfg.brand || '';
+    var box = document.getElementById('scenes');
+    box.innerHTML = cfg.scenes.map(function (s, i) {
+      return '<section class="scene" data-i="' + i + '">' + sceneHTML(s) + '</section>';
+    }).join('');
+
+    state.total = Math.max.apply(null, cfg.scenes.map(function (s) { return s.out; }));
+    state.metas = Array.prototype.slice.call(box.querySelectorAll('.scene')).map(function (el, i) {
+      var s = cfg.scenes[i];
+      return {
+        el: el, inT: s.in, outT: s.out, sub: s.sub || '',
+        imgs: Array.prototype.slice.call(el.querySelectorAll('.phone img, .bleed img')),
+        items: Array.prototype.slice.call(el.querySelectorAll('[data-a]')).map(function (n) {
+          return { el: n, a: n.dataset.a, d: +(n.dataset.d || 0) };
+        })
+      };
+    });
+    subEl = document.getElementById('subt');
+    barEl = document.getElementById('bar');
+    window.__seek(0);
+    window.__ready = true;
+  }
+
+  window.__seek = function (ms) {
+    if (!state.metas.length) return;
+    barEl.style.width = (clamp(ms / state.total, 0, 1) * 1920).toFixed(1) + 'px';
+    state.metas.forEach(function (m) {
+      var dur = m.outT - m.inT, l = ms - m.inT;
+      var visible = l >= 0 && l <= dur;
+      m.el.style.visibility = visible ? 'visible' : 'hidden';
+      if (!visible) return;
+      var fadeIn = clamp(l/360, 0, 1), fadeOut = clamp((dur-l)/360, 0, 1);
+      m.el.style.opacity = Math.min(fadeIn, fadeOut).toFixed(3);
+
+      m.imgs.forEach(function (img) {
+        var z = 1.015 + 0.045 * clamp(l / Math.max(1, dur), 0, 1);
+        img.style.transform = 'scale(' + z.toFixed(3) + ')';
+      });
+
+      m.items.forEach(function (it) {
+        var p = clamp((l - it.d)/560, 0, 1), e = ease(p), tr = '';
+        if (it.a === 'up') tr = 'translateY(' + (40*(1-e)).toFixed(1) + 'px)';
+        else if (it.a === 'slideR') tr = 'translateX(' + (110*(1-e)).toFixed(1) + 'px)';
+        else if (it.a === 'slideL') tr = 'translateX(' + (-110*(1-e)).toFixed(1) + 'px)';
+        else if (it.a === 'scale') tr = 'scale(' + (0.92+0.08*e).toFixed(3) + ')';
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = tr;
+      });
+
+      if (m.sub) {
+        var sp = clamp((l-380)/420, 0, 1) * clamp((dur-l)/320, 0, 1);
+        subEl.textContent = m.sub; subEl.style.opacity = sp.toFixed(3);
+      } else { subEl.style.opacity = 0; }
+    });
+  };
+
+  // 读配置：?cfg=xxx.json 优先，其次同目录、再上一层（配置常在工具包根目录）
+  var qs = new URLSearchParams(location.search).get('cfg');
+  var candidates = [qs, 'kit.config.json', '../kit.config.json', '../../kit.config.json'].filter(Boolean);
+  (function tryNext(i) {
+    if (i >= candidates.length) {
+      document.body.innerHTML = '<pre style="padding:40px;font-size:22px;color:#900">配置读取失败：找不到 kit.config.json\n\n请确认通过 http 访问（不能直接双击打开 html），或用 ?cfg= 指定路径。</pre>';
+      return;
+    }
+    fetch(candidates[i]).then(function (r) {
+      if (!r.ok) throw new Error(r.status + ' ' + candidates[i]);
+      return r.json();
+    }).then(build).catch(function () { tryNext(i + 1); });
+  })(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "_说明": "复制这个文件改成你的项目配置，改完直接跑 render.js",
+  "fps": 30,
+  "duration": 60,
+  "title": "你的 Toy 名字",
+  "brand": "你的 Toy · 版本号",
+  "theme": {
+    "bg": "#F4E7F1",
+    "bg2": "#EFDCEB",
+    "line": "#A62E6B",
+    "text": "#3A1B33",
+    "muted": "#6C4C63",
+    "btnA": "#C9407F",
+    "btnB": "#A62E6B"
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "in": 0,
+      "out": 6000,
+      "sub": "一句话说清这是什么",
+      "kicker": "HERO LINE",
+      "h1": "标 题",
+      "desc": "补充说明，支持 <b>高亮</b>",
+      "tags": ["玩法一", "玩法二", "玩法三"],
+      "shot": "shots/sample-home.png",
+      "cap": "首页"
+    },
+    {
+      "type": "howto",
+      "in": 6000,
+      "out": 16000,
+      "sub": "怎么玩：输入 → 反馈 → 缩小范围",
+      "kicker": "01 / 怎么玩",
+      "h2": "两步就上手",
+      "desc": "输入任意内容，得到反馈，再决定下一步",
+      "shot": "shots/sample-board.png",
+      "cap": "推理盘面"
+    },
+    {
+      "type": "bleed",
+      "in": 16000,
+      "out": 24000,
+      "sub": "全屏展示信息量大的界面",
+      "kicker": "02 / 反馈",
+      "h2": "一眼看清<br><em>所有信息</em>",
+      "desc": "适合盘面、图表、列表这类截图",
+      "shot": "shots/sample-wide.png"
+    },
+    {
+      "type": "split",
+      "in": 24000,
+      "out": 34000,
+      "sub": "一个功能一个镜头",
+      "kicker": "03 / 功能",
+      "h2": "这个功能<br><em>解决什么</em>",
+      "desc": "一两句话说清价值，不要堆参数",
+      "shot": "shots/sample-home.png",
+      "cap": "功能截图"
+    },
+    {
+      "type": "cta",
+      "in": 34000,
+      "out": 42000,
+      "line": "版本更新 · 现已上线",
+      "h1": "去 试 试",
+      "btn": "现在就来玩",
+      "note": "在 Bilibili Toy 搜索「你的名字」即可游玩"
+    },
+    {
+      "type": "outro",
+      "in": 42000,
+      "out": 46000,
+      "kicker": "BILIBILI TOY · 免费开玩",
+      "h1": "搜「你的名字」",
+      "note": "或点评论区置顶链接直接打开"
+    }
+  ]
+}

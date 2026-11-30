@@ -1,0 +1,12 @@
+﻿{
+  "port": 9222,
+  "url": "http://127.0.0.1:8731/index.html",
+  "width": 390, "height": 844, "scale": 2,
+  "out": "shots",
+  "items": [
+    { "name": "01-home", "wait": 5000 },
+    { "name": "02-board", "hash": "#/game", "wait": 3500,
+      "actions": "document.querySelector('[data-level=normal]').click()", "after": 1500 },
+    { "name": "03-roster", "hash": "#/roster", "wait": 4000 }
+  ]
+}

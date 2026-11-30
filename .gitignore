@@ -1,0 +1,8 @@
+﻿frames/
+frames_v/
+testframes/
+*.wav
+*.mp4
+node_modules/
+.DS_Store
+Thumbs.db
